@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TourConnect Panamá - Red Inteligente de Turismo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0077b6;
+            --primary-dark: #005f8a;
+            --secondary: #00a8e8;
+            --accent: #d4af37;
+            --success: #06d6a0;
+            --danger: #ef476f;
+            --warning: #ffd166;
+            --dark: #1a1a2e;
+            --gray: #6c757d;
+            --light-gray: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 2px 8px rgba(0,0,0,0.1);
+            --shadow-lg: 0 4px 16px rgba(0,0,0,0.15);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light-gray);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow-lg);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            height: 50px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s;
+            font-weight: 500;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid transparent;
+        }
+
+        .nav-tab:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .nav-tab.active {
+            background: var(--white);
+            color: var(--primary);
+            border-color: var(--accent);
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .card-badge {
+            background: var(--accent);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        /* Item Cards */
+        .item-card {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: var(--white);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            border-left: 4px solid var(--primary);
+        }
+
+        .item-card:hover {
+            transform: translateX(4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .item-image {
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 3rem;
+        }
+
+        .item-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .item-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .item-meta {
+            display: flex;
+            gap: 1rem;
+            color: var(--gray);
+            font-size: 0.875rem;
+            flex-wrap: wrap;
+        }
+
+        .item-description {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: auto;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 0.875rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .btn-success:hover {
+            background: #05b384;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: var(--white);
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: var(--dark);
+        }
+
+        .btn-secondary {
+            background: var(--gray);
+            color: var(--white);
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid var(--primary);
+            background: var(--white);
+            color: var(--primary);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-input,
+        .form-textarea,
+        .form-select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        /* Profile */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .profile-info h2 {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: var(--gray);
+        }
+
+        .spinner {
+            border: 4px solid var(--light-gray);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--gray);
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+
+            .nav-tabs {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .item-card {
+                grid-template-columns: 1fr;
+            }
+
+            .item-image {
+                height: 200px;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .main-content {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <img src="logo.png" alt="TourConnect" class="logo">
+                <div class="logo-text">TourConnect Panamá</div>
+            </div>
+            <div class="nav-tabs">
+                <div class="nav-tab active" onclick="showSection('destinos')">🏛️ Destinos</div>
+                <div class="nav-tab" onclick="showSection('emprendimientos')">🏪 Emprendimientos</div>
+                <div class="nav-tab" onclick="showSection('eventos')">🎉 Eventos</div>
+                <div class="nav-tab" onclick="showSection('perfil')">👤 Perfil</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Sección Destinos -->
+        <div id="destinos" class="section active">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">🏛️ Destinos Turísticos</h2>
+                    <button class="btn btn-primary" onclick="openModal('destino')">+ Nuevo Destino</button>
+                </div>
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" onclick="filtrarDestinos('todos')">Todos</button>
+                <button class="filter-btn" onclick="filtrarDestinos('1')">🏛️ Cultural</button>
+                <button class="filter-btn" onclick="filtrarDestinos('2')"> Ecológico</button>
+                <button class="filter-btn" onclick="filtrarDestinos('3')">🍽️ Gastronómico</button>
+                <button class="filter-btn" onclick="filtrarDestinos('4')">⚽ Deportivo</button>
+            </div>
+
+            <div id="destinos-list">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Cargando destinos...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección Emprendimientos -->
+        <div id="emprendimientos" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">🏪 Emprendimientos Locales</h2>
+                    <button class="btn btn-primary" onclick="openModal('emprendimiento')">+ Registrar Emprendimiento</button>
+                </div>
+            </div>
+
+            <div id="emprendimientos-list">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Cargando emprendimientos...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección Eventos -->
+        <div id="eventos" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">🎉 Eventos y Festivales</h2>
+                    <button class="btn btn-primary" onclick="openModal('evento')">+ Crear Evento</button>
+                </div>
+            </div>
+
+            <div id="eventos-list">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Cargando eventos...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección Perfil -->
+        <div id="perfil" class="section">
+            <div class="card">
+                <div class="profile-header">
+                    <div class="profile-avatar">CR</div>
+                    <div class="profile-info">
+                        <h2>Carlos Rodríguez</h2>
+                        <p>📧 carlos@email.com</p>
+                        <p>📍 Ciudad de Panamá</p>
+                        <p> Intereses: Cultural, Ecológico</p>
+                    </div>
+                </div>
+
+                <div class="profile-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">Destinos Visitados</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">Favoritos</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">Reseñas</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Eventos</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para formularios -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-title">Título</h3>
+                <button class="modal-close" onclick="closeModal()"></button>
+            </div>
+            <form id="modal-form" onsubmit="handleSubmit(event)">
+                <div id="modal-fields"></div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Guardar</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://127.0.0.1:8000/api/tourconnect';
+        let currentModal = null;
+
+        // Navegación
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Cargar datos según la sección
+            if (sectionId === 'destinos') cargarDestinos();
+            if (sectionId === 'emprendimientos') cargarEmprendimientos();
+            if (sectionId === 'eventos') cargarEventos();
+        }
+
+        // Cargar Destinos
+        async function cargarDestinos(categoriaId = null) {
+            const container = document.getElementById('destinos-list');
+            container.innerHTML = '<div class="loading"><div class="spinner"></div><p>Cargando destinos...</p></div>';
+
+            try {
+                let url = `${API_BASE}/destinos`;
+                if (categoriaId) url += `?categoria_id=${categoriaId}`;
+                
+                const response = await fetch(url);
+                if (!response.ok) throw new Error('Error al cargar destinos');
+                
+                const destinos = await response.json();
+                
+                if (destinos.length === 0) {
+                    container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🏛️</div><p>No hay destinos disponibles</p></div>';
+                    return;
+                }
+
+                container.innerHTML = destinos.map(d => `
+                    <div class="item-card">
+                        <div class="item-image">️</div>
+                        <div class="item-info">
+                            <div class="item-name">${d.nombre}</div>
+                            <div class="item-meta">
+                                <span>📍 ${d.ubicacion_lat.toFixed(4)}, ${d.ubicacion_lon.toFixed(4)}</span>
+                                <span>💰 $${d.entrada_costo || 0}</span>
+                                <span>🕐 ${d.horario || 'N/A'}</span>
+                            </div>
+                            <div class="item-description">${d.descripcion}</div>
+                            ${d.historia ? `<div class="item-description"><strong>Historia:</strong> ${d.historia}</div>` : ''}
+                            <div class="item-actions">
+                                <button class="btn btn-primary">Ver Detalles</button>
+                                <button class="btn btn-success">❤️ Favorito</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                container.innerHTML = `<div class="alert alert-danger">❌ Error: ${error.message}</div>`;
+            }
+        }
+
+        // Cargar Emprendimientos
+        async function cargarEmprendimientos() {
+            const container = document.getElementById('emprendimientos-list');
+            container.innerHTML = '<div class="loading"><div class="spinner"></div><p>Cargando emprendimientos...</p></div>';
+
+            try {
+                const response = await fetch(`${API_BASE}/emprendimientos?aprobados=false`);
+                if (!response.ok) throw new Error('Error al cargar emprendimientos');
+                
+                const emprendimientos = await response.json();
+                
+                if (emprendimientos.length === 0) {
+                    container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🏪</div><p>No hay emprendimientos registrados</p></div>';
+                    return;
+                }
+
+                container.innerHTML = emprendimientos.map(e => `
+                    <div class="item-card">
+                        <div class="item-image"></div>
+                        <div class="item-info">
+                            <div class="item-name">${e.nombre}</div>
+                            <div class="item-meta">
+                                <span>📞 ${e.telefono || 'N/A'}</span>
+                                <span>🕐 ${e.horario || 'N/A'}</span>
+                                <span>${e.aprobado ? '✅ Aprobado' : '⏳ Pendiente'}</span>
+                            </div>
+                            <div class="item-description">${e.descripcion}</div>
+                            <div class="item-actions">
+                                <button class="btn btn-primary">Ver Más</button>
+                                <button class="btn btn-success">📞 Contactar</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                container.innerHTML = `<div class="alert alert-danger"> Error: ${error.message}</div>`;
+            }
+        }
+
+        // Cargar Eventos
+        async function cargarEventos() {
+            const container = document.getElementById('eventos-list');
+            container.innerHTML = '<div class="loading"><div class="spinner"></div><p>Cargando eventos...</p></div>';
+
+            try {
+                const response = await fetch(`${API_BASE}/eventos`);
+                if (!response.ok) throw new Error('Error al cargar eventos');
+                
+                const eventos = await response.json();
+                
+                if (eventos.length === 0) {
+                    container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🎉</div><p>No hay eventos próximos</p></div>';
+                    return;
+                }
+
+                container.innerHTML = eventos.map(e => {
+                    const fechaInicio = new Date(e.fecha_inicio).toLocaleDateString('es-PA');
+                    const fechaFin = e.fecha_fin ? new Date(e.fecha_fin).toLocaleDateString('es-PA') : 'N/A';
+                    return `
+                        <div class="item-card">
+                            <div class="item-image">🎉</div>
+                            <div class="item-info">
+                                <div class="item-name">${e.nombre}</div>
+                                <div class="item-meta">
+                                    <span>📅 ${fechaInicio} - ${fechaFin}</span>
+                                    <span> $${e.costo_entrada || 0}</span>
+                                    <span> ${e.organizador || 'N/A'}</span>
+                                </div>
+                                <div class="item-description">${e.descripcion}</div>
+                                <div class="item-actions">
+                                    <button class="btn btn-primary">Ver Programa</button>
+                                    <button class="btn btn-success">📅 Agendar</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } catch (error) {
+                container.innerHTML = `<div class="alert alert-danger">❌ Error: ${error.message}</div>`;
+            }
+        }
+
+        // Filtros
+        function filtrarDestinos(categoria) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            const categoriaId = categoria === 'todos' ? null : categoria;
+            cargarDestinos(categoriaId);
+        }
+
+        // Modal
+        function openModal(tipo) {
+            currentModal = tipo;
+            const modal = document.getElementById('modal');
+            const title = document.getElementById('modal-title');
+            const fields = document.getElementById('modal-fields');
+
+            modal.classList.add('active');
+
+            if (tipo === 'destino') {
+                title.textContent = 'Crear Nuevo Destino';
+                fields.innerHTML = `
+                    <div class="form-group">
+                        <label class="form-label">Nombre *</label>
+                        <input type="text" class="form-input" name="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Descripción *</label>
+                        <textarea class="form-textarea" name="descripcion" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Categoría *</label>
+                        <select class="form-select" name="categoria_id" required>
+                            <option value="1">Cultural</option>
+                            <option value="2">Ecológico</option>
+                            <option value="3">Gastronómico</option>
+                            <option value="4">Deportivo</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Latitud *</label>
+                        <input type="number" step="0.0001" class="form-input" name="ubicacion_lat" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Longitud *</label>
+                        <input type="number" step="0.0001" class="form-input" name="ubicacion_lon" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Historia</label>
+                        <textarea class="form-textarea" name="historia"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Horario</label>
+                        <input type="text" class="form-input" name="horario">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Costo de Entrada</label>
+                        <input type="number" step="0.01" class="form-input" name="entrada_costo">
+                    </div>
+                `;
+            } else if (tipo === 'emprendimiento') {
+                title.textContent = 'Registrar Emprendimiento';
+                fields.innerHTML = `
+                    <div class="form-group">
+                        <label class="form-label">Nombre *</label>
+                        <input type="text" class="form-input" name="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Descripción *</label>
+                        <textarea class="form-textarea" name="descripcion" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Categoría *</label>
+                        <select class="form-select" name="categoria_id" required>
+                            <option value="1">Cultural</option>
+                            <option value="2">Ecológico</option>
+                            <option value="3">Gastronómico</option>
+                            <option value="4">Deportivo</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Latitud *</label>
+                        <input type="number" step="0.0001" class="form-input" name="ubicacion_lat" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Longitud *</label>
+                        <input type="number" step="0.0001" class="form-input" name="ubicacion_lon" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Contacto</label>
+                        <input type="email" class="form-input" name="contacto">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Teléfono</label>
+                        <input type="text" class="form-input" name="telefono">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Horario</label>
+                        <input type="text" class="form-input" name="horario">
+                    </div>
+                `;
+            } else if (tipo === 'evento') {
+                title.textContent = 'Crear Evento';
+                fields.innerHTML = `
+                    <div class="form-group">
+                        <label class="form-label">Nombre *</label>
+                        <input type="text" class="form-input" name="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Descripción *</label>
+                        <textarea class="form-textarea" name="descripcion" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Categoría *</label>
+                        <select class="form-select" name="categoria_id" required>
+                            <option value="1">Cultural</option>
+                            <option value="2">Ecológico</option>
+                            <option value="3">Gastronómico</option>
+                            <option value="4">Deportivo</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Latitud *</label>
+                        <input type="number" step="0.0001" class="form-input" name="ubicacion_lat" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Longitud *</label>
+                        <input type="number" step="0.0001" class="form-input" name="ubicacion_lon" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Fecha Inicio *</label>
+                        <input type="datetime-local" class="form-input" name="fecha_inicio" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Fecha Fin</label>
+                        <input type="datetime-local" class="form-input" name="fecha_fin">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Costo de Entrada</label>
+                        <input type="number" step="0.01" class="form-input" name="costo_entrada">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Organizador</label>
+                        <input type="text" class="form-input" name="organizador">
+                    </div>
+                `;
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+            currentModal = null;
+        }
+
+        async function handleSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const formData = new FormData(form);
+            const data = {};
+            
+            formData.forEach((value, key) => {
+                if (value) {
+                    // Convertir números
+                    if (['categoria_id', 'ubicacion_lat', 'ubicacion_lon', 'entrada_costo', 'costo_entrada'].includes(key)) {
+                        data[key] = parseFloat(value);
+                    } else {
+                        data[key] = value;
+                    }
+                }
+            });
+
+            try {
+                let endpoint = '';
+                if (currentModal === 'destino') endpoint = `${API_BASE}/destinos`;
+                else if (currentModal === 'emprendimiento') endpoint = `${API_BASE}/emprendimientos`;
+                else if (currentModal === 'evento') endpoint = `${API_BASE}/eventos`;
+
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.detail || 'Error al guardar');
+                }
+
+                alert('✅ Guardado exitosamente');
+                closeModal();
+                
+                // Recargar la sección correspondiente
+                if (currentModal === 'destino') cargarDestinos();
+                else if (currentModal === 'emprendimiento') cargarEmprendimientos();
+                else if (currentModal === 'evento') cargarEventos();
+            } catch (error) {
+                alert(`❌ Error: ${error.message}`);
+            }
+        }
+
+        // Cerrar modal al hacer clic fuera
+        document.getElementById('modal').addEventListener('click', (e) => {
+            if (e.target.id === 'modal') closeModal();
+        });
+
+        // Cargar datos iniciales
+        window.onload = () => {
+            cargarDestinos();
+        };
+    </script>
+</body>
+</html>
